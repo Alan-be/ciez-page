@@ -1,0 +1,22 @@
+// Datos institucionales: completar antes de publicar.
+export const school = {
+  name: 'Centro de Informática Empresarial Zacapu (CIEZ)',
+  description: 'Escuela de computación, inglés, asistente educativo y cultora de belleza.',
+  whatsapp: '', // Solo código de país y número, sin espacios ni +.
+  email: '',
+  address: 'Ignacio Zaragoza #696, Colonia Centro, Zacapu, CP 58600',
+};
+export const demoProgramDetails = true; // Desactivar al confirmar duración y horarios.
+export const careers = [
+  { slug: 'computacion', title: 'Computación', category: 'Tecnología', color: '#3268B2', soft: '#EDF3FB', icon: 'computer', tagline: 'Conecta tus habilidades con nuevas posibilidades.', description: 'Da el siguiente paso en el mundo digital. Explora herramientas que te ayudan a estudiar, trabajar y resolver tareas cotidianas con más confianza.', overview: 'Un espacio para acercarte a la tecnología y descubrir cómo usarla en tu día a día. Consulta con la escuela el nivel y los contenidos disponibles para ti.', topics: ['Herramientas digitales', 'Documentos y presentaciones', 'Organización de información', 'Uso de internet'], audience: 'Para quienes quieren familiarizarse con la computadora o fortalecer sus habilidades digitales.', outcome: 'Descubre herramientas útiles para tus proyectos personales, académicos y laborales.', duration: '6 meses', schedule: 'Lunes a viernes · vespertino' },
+  { slug: 'ingles', title: 'Inglés', category: 'Idiomas', color: '#BC663F', soft: '#FCF0E9', icon: 'language', tagline: 'Tu próxima oportunidad puede empezar con un hello.', description: 'Acércate a un idioma que conecta personas, ideas y culturas. Encuentra un punto de partida para comunicarte con mayor confianza.', overview: 'Aprender un idioma abre nuevas formas de entender el mundo. Pregunta por los niveles, la metodología y el grupo adecuado para tus conocimientos actuales.', topics: ['Conversación cotidiana', 'Comprensión auditiva', 'Lectura y vocabulario', 'Expresión escrita'], audience: 'Para quienes desean comenzar a aprender inglés o continuar desarrollando sus conocimientos.', outcome: 'Explora nuevas formas de expresarte y comprender situaciones en inglés.', duration: '12 meses', schedule: 'Sábados · matutino' },
+  { slug: 'asistente-educativo', title: 'Asistente educativo', category: 'Educación', color: '#247F7B', soft: '#EAF5F2', icon: 'education', tagline: 'Acompaña los primeros pasos de un gran futuro.', description: 'Descubre un área para quienes disfrutan acompañar el aprendizaje y tienen interés en el cuidado y desarrollo de la infancia.', overview: 'Acércate al mundo educativo y conoce el papel de quienes apoyan las experiencias de aprendizaje de niñas y niños. Solicita el plan de estudios oficial a la escuela.', topics: ['Desarrollo infantil', 'Actividades de aprendizaje', 'Materiales didácticos', 'Acompañamiento educativo'], audience: 'Para personas con interés en la educación, la creatividad y el acompañamiento de la infancia.', outcome: 'Conoce un camino de formación relacionado con el apoyo en entornos educativos.', duration: '12 meses', schedule: 'Lunes a viernes · matutino' },
+  { slug: 'cultora-de-belleza', title: 'Cultora de belleza', category: 'Belleza', color: '#996083', soft: '#F6EDF3', icon: 'beauty', tagline: 'Haz de tu creatividad una nueva posibilidad.', description: 'Explora el mundo de la belleza y el cuidado personal. Dale espacio a tu creatividad y descubre una nueva forma de expresar tu talento.', overview: 'Una opción para quienes encuentran inspiración en el estilo, el color y el cuidado personal. Consulta las técnicas, los materiales y las prácticas incluidos en el programa.', topics: ['Estilismo y peinado', 'Color y creatividad', 'Cuidado personal', 'Atención al cliente'], audience: 'Para quienes disfrutan el mundo de la belleza y desean explorar su lado creativo.', outcome: 'Descubre una formación que conecta el cuidado personal con tu creatividad.', duration: '12 meses', schedule: 'Sábados · matutino' },
+] as const;
+export type Career = typeof careers[number];
+export function contactLink(program?: string) {
+ const message = `Hola, me gustaría recibir información ${program ? `sobre ${program}` : 'sobre los programas de CIEZ'}.`;
+ if (school.whatsapp) return `https://wa.me/${school.whatsapp}?text=${encodeURIComponent(message)}`;
+ if (school.email) return `mailto:${school.email}?subject=${encodeURIComponent('Información CIEZ')}&body=${encodeURIComponent(message)}`;
+ return null;
+}
